@@ -1497,10 +1497,10 @@ bool isRestDefaultLine(ovebase::Note* rest, ovebase::NoteType noteType)
     return isDefault;
 }
 
-Drumset* getDrumset(Score* score, int part)
+const Drumset* getDrumset(Score* score, int part)
 {
     Part* p = score->parts().at(part);
-    return const_cast<Drumset*>(p->instrument()->drumset()); // TODO: remove cast
+    return p->instrument()->drumset();
 }
 
 void OveToMScore::convertNotes(Measure* measure, int part, int staff, int track)
@@ -1624,7 +1624,7 @@ void OveToMScore::convertNotes(Measure* measure, int part, int staff, int track)
                 bool setDirection = false;
                 ovebase::ClefType clefType = getClefType(measureData, container->getTick());
                 if (clefType == ovebase::ClefType::Percussion1 || clefType == ovebase::ClefType::Percussion2) {
-                    Drumset* drumset = getDrumset(m_score, part);
+                    const Drumset* drumset = getDrumset(m_score, part);
                     if (drumset != 0) {
                         if (!drumset->isValid(pitch)) {
                             LOGD("unmapped drum note 0x%02x %d", note->pitch(), note->pitch());
