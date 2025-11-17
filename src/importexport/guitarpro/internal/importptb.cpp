@@ -193,7 +193,7 @@ int PowerTab::readHeaderItems()
             if (readShort() != 1) {
                 return -1;
             }
-            auto str = readString(readShort());       //section title
+            auto str = readString(readShort());       // section title
         }
     }
     return itemCount;
@@ -226,9 +226,9 @@ void PowerTab::readTrackInfo(ptTrack& info)
 void PowerTab::readChord(ptTrack& info)
 {
     ptChord ch;
-    ch.key = readShort();   //chord key
+    ch.key = readShort();   // chord key
     ch.formula = readUInt8();
-    ch.modification = readShort();   //Chord Modification
+    ch.modification = readShort();   // Chord Modification
     ch.extra = readUInt8();
     ch.top_fret = readUInt8();
     auto stringCount = readUInt8();
@@ -247,18 +247,18 @@ void PowerTab::readChord(ptTrack& info)
 
 void PowerTab::readFontSettings()
 {
-    readString();   //font name
+    readString();   // font name
     readInt();   // point size
     readInt();   // weight
-    readBoolean();   //italic
-    readBoolean();   //underline
-    readBoolean();   //strikeout
-    readInt();   //color
+    readBoolean();   // italic
+    readBoolean();   // underline
+    readBoolean();   // strikeout
+    readInt();   // color
 }
 
 void PowerTab::readFloatingText()
 {
-    readString();   //text
+    readString();   // text
     //rect :
     readInt();   // left
     readInt();   // top
@@ -356,7 +356,7 @@ void PowerTab::readTempoMarker(ptTrack& info)
     /*auto position =*/ readUInt8();
     auto tempo = readShort();
     /*auto data =*/ readShort();
-    readString();   //description
+    readString();   // description
 
     if (tempo > 0) {
         info.getSection(section).tempo = tempo;
@@ -950,7 +950,7 @@ void PowerTab::addToScore(ptSection& sec)
 
 void PowerTab::ptSection::copyTracks(ptTrack* track)
 {
-    //if not found GuitarIn in section or all tracks are read -> return
+    // if not found GuitarIn in section or all tracks are read -> return
     if (staves == int(staffMap.size())) {
         return;
     }
@@ -1016,7 +1016,7 @@ void PowerTab::readSection(ptSection& sec)
 
     auto lastBarData = readUInt8();
 
-    skip(4);   //spacing from staff
+    skip(4);   // spacing from staff
 
     readBarLine(sec);
 
