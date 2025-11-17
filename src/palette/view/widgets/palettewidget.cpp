@@ -383,8 +383,6 @@ void PaletteWidget::nextPaletteElement()
     }
 
     // TODO: screenreader support
-    //QString name = qApp->translate("palette", cellAt(i)->name.toUtf8());
-    //ScoreAccessibility::makeReadable(name);
 
     update();
 }
@@ -401,8 +399,6 @@ void PaletteWidget::prevPaletteElement()
     }
 
     // TODO: screenreader support
-    //QString name = qApp->translate("palette", cellAt(i)->name.toUtf8());
-    //ScoreAccessibility::makeReadable(name);
 
     update();
 }
