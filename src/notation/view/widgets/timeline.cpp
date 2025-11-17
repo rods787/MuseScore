@@ -54,6 +54,10 @@
 using namespace mu::notation;
 using namespace mu::engraving;
 
+namespace {
+constexpr int TIMELINE_SPLITTER_INITIAL_WIDTH = 70;
+}
+
 //---------------------------------------------------------
 //   TRowLabels
 //---------------------------------------------------------
@@ -76,8 +80,7 @@ TRowLabels::TRowLabels(QSplitter* splitter, Timeline* time)
 
     QSplitter* split = _splitter;
     QList<int> sizes;
-    // TODO: Replace 70 with hard coded value
-    sizes << 70 << 10000;
+    sizes << TIMELINE_SPLITTER_INITIAL_WIDTH << 10000;
     split->setSizes(sizes);
 
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
