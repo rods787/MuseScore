@@ -26,6 +26,7 @@
  */
 
 #include <QtCore/QtDebug>
+#include <QtCore/QDate>
 
 #include "mxmlwriter.h"
 
@@ -309,8 +310,7 @@ void MxmlWriter::header(const QString title, const QString /* type */,
     out << "    <rights>" << footer << "</rights>" << Qt::endl;
     out << "    <encoding>" << Qt::endl;
     out << "      <software>bww2mxml</software>" << Qt::endl;
-    // TODO fill in real date
-    // out << "      <encoding-date>TBD</encoding-date>" << Qt::endl;
+    out << "      <encoding-date>" << QDate::currentDate().toString(Qt::ISODate) << "</encoding-date>" << Qt::endl;
     out << "    </encoding>" << Qt::endl;
     out << "  </identification>" << Qt::endl;
     out << "  <part-list>" << Qt::endl;
