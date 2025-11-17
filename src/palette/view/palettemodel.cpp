@@ -441,20 +441,6 @@ bool PaletteTreeModel::setData(const QModelIndex& index, const QVariant& value, 
             pp->setName(value.toString());
             emit dataChanged(index, index, { Qt::DisplayRole, Qt::AccessibleTextRole });
             return true;
-//                   case CustomRole:
-//                         if (value.canConvert<bool>()) {
-//                               const bool val = value.toBool();
-//                               if (val != pp->custom()) {
-//                                     pp->setCustom(val);
-//                                     emit dataChanged(index, index, { CustomRole });
-//                                     }
-//                               return true;
-//                               }
-//                         return false;
-//                   case gridSizeRole:
-//                         return pp->gridSize();
-//                   case drawGridRole:
-//                         return pp->drawGrid();
         default:
             break;
         }
