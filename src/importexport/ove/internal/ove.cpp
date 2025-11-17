@@ -4010,7 +4010,6 @@ void Block::doResize(unsigned int count)
 
 const unsigned char* Block::data() const
 {
-    // return const_cast<unsigned char*>(&m_data.front());
     return &m_data.front();
 }
 
@@ -5660,7 +5659,6 @@ bool BarsParse::parseNumericEndings(MeasureData* measureData, int /* length */)
     if (!readBuffer(placeHolder, 2)) {
         return false;
     }
-    // int offsetMeasure = placeHolder.toUnsignedInt() - 1;
     int offsetMeasure = placeHolder.toUnsignedInt();
     numeric->stop()->setMeasure(offsetMeasure);
 
@@ -8626,7 +8624,6 @@ bool BarsParse::parseExpressions(MeasureData* measureData, int length)
     if (!readBuffer(placeHolder, 2)) {
         return false;
     }
-    // int barOffset = placeHolder.toUnsignedInt();
 
     if (!jump(10)) {
         return false;
@@ -9723,7 +9720,6 @@ Staff* getStaff(OveSong* ove, int track)
 void OveOrganizer::organizeTracks()
 {
     int i;
-    // QList<QPair<ClefType, int>> trackChannels;
     QList<Track*> tracks = m_ove->getTracks();
     QList<bool> comboStaveStarts;
 
