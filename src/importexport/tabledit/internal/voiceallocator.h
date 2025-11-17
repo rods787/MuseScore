@@ -34,6 +34,7 @@ struct TefNote;
 class VoiceAllocator
 {
 public:
+    static constexpr int INVALID_VOICE = -1;
     void addColumn(const std::vector<const TefNote*>& column);
     void addNote(const TefNote* const note, const bool preferVoice0);
     void allocateVoice(const TefNote* const note, int voice);

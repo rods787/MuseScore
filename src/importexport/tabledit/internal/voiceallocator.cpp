@@ -166,7 +166,7 @@ void VoiceAllocator::addNote(const TefNote* const note, const bool preferVoice0)
 
 int VoiceAllocator::voice(const TefNote* const note)
 {
-    int res { -1 }; // TODO -1 ?
+    int res { INVALID_VOICE };
     if (allocations.count(note) > 0) {
         res = allocations[note];
     } else {
