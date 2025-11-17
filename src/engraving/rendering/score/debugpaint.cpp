@@ -23,7 +23,6 @@
 
 #include "paintdebugger.h"
 
-//#include "accessibility/accessibleitem.h"
 #include "dom/page.h"
 #include "dom/score.h"
 #include "dom/system.h"

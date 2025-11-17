@@ -29,8 +29,6 @@
 #include "global/modularity/ioc.h"
 #include "ifontsdatabase.h"
 
-//#include "fontrendercache.h"
-
 namespace muse::draw {
 class IFontFace;
 class FontsEngine : public IFontsEngine, public Injectable

@@ -30,7 +30,6 @@
 
 #include "ifontface.h"
 #include "fontfaceft.h"
-//#include "fontfacext.h"
 #include "fontfacedu.h"
 
 #include "log.h"

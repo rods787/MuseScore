@@ -33,10 +33,6 @@
 #include "engraving/rw/mscloader.h"
 #include "engraving/dom/masterscore.h"
 
-// #ifdef MUE_BUILD_IMPEXP_GUITARPRO_MODULE
-// #include "importexport/guitarpro/internal/guitarproreader.h"
-// #endif
-
 #include "log.h"
 
 using namespace muse;
