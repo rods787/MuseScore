@@ -552,11 +552,6 @@ std::vector<int> PowerTab::getStaffMap(ptSection& sec)
         }
     }
 
-    // negative numbers
-//    for (auto i : slash) {
-//        result.push_back(i);
-//    }
-
     lastStaffMap = result;
     return result;
 }
