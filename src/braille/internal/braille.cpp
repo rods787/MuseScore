@@ -1406,9 +1406,6 @@ void Braille::brailleMeasureItems(BrailleEngravingItemList* beiz, Measure* measu
             resetOctave(staffCount);
 
             // Undo filling the missing beats with rests, so we don't have an altered score.
-            //            m_score->undoRedo(true, nullptr);
-            //            m_score->undoRedo(true, nullptr);
-            //            m_score->deselectAll();
         }
     }
 
