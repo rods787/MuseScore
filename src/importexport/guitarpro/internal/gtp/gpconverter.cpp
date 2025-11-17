@@ -1314,7 +1314,7 @@ void GPConverter::addContinuousSlideHammerOn()
         Note* startNote = slide.first;
         Note* endNote = searchEndNote(startNote);
         if (!endNote || startNote->string() == -1 || startNote->fret() == endNote->fret()) {
-            //mistake in GP: such kind od slides shouldn't exist
+            // mistake in GP: such kind of slides shouldn't exist
             continue;
         }
 
@@ -1464,8 +1464,8 @@ static Segment* findClosestSegment(Measure* m, Fraction tick)
 void GPConverter::addTempoMap()
 {
     auto realTempo = [](const GPMasterTracks::Automation& temp) {
-        //real tempo - beats per second
-        //formula ro convert tempo from GTP tempo values
+        // real tempo - beats per second
+        // formula to convert tempo from GTP tempo values
         int tempo = temp.value;
 
         if (temp.tempoUnit == 0) {
