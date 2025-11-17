@@ -154,7 +154,7 @@ void MxmlWriter::endMeasure(const Bww::MeasureEndFlags mef)
             } else if (ending == 2) {
                 out << "        <ending number=\"2\" type=\"discontinue\"/>" << Qt::endl;
             } else {
-                // TODO: error message
+                qDebug() << "MxmlWriter::measure() invalid ending number:" << ending;
             }
         }
         if (mef.repeatEnd) {
@@ -179,7 +179,7 @@ void MxmlWriter::note(const QString pitch, QVector<BeamType> beamList,
 
     if (!stepAlterOctMap.contains(pitch)
         || !typeMap.contains(type)) {
-        // TODO: error message
+        qDebug() << "MxmlWriter::note() invalid pitch or type: pitch=" << pitch << "type=" << type;
         return;
     }
     StepAlterOct sao = stepAlterOctMap.value(pitch);
