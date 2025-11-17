@@ -272,12 +272,6 @@ int MidiFile::readEvent(MidiEvent* event)
             dataLen--;            // don't count 0xf7
         }
         delete[] data;
-#if 0
-        event->setType(MidiEventType::SYSEX);
-        event->setData(data);
-        event->setLen(dataLen);
-        event->setOntime(click);
-#endif
         return 1;
     }
 
@@ -425,23 +419,6 @@ void MidiFile::writeEvent(const MidiEvent& event)
         writeStatus(event.type(), event.channel());
         put(event.dataA() & 0x7f);
         break;
-#if 0
-    case MidieEventType::META:
-        put(MidiEventType::META);
-        put(event.metaType());
-        putvl(event.len());
-        write(event.edata(), event.len());
-        resetRunningStatus();               // really ?!
-        break;
-
-    case MidiEventType::SYSEX:
-        put(MidiEventType::SYSEX);
-        putvl(event.len() + 1);            // including 0xf7
-        write(event.edata(), event.len());
-        put(MidiEventTppe::ENDSYSEX);
-        resetRunningStatus();
-        break;
-#endif
     default:
 //fprintf(stderr, "unsupported\n");
         break;
