@@ -426,7 +426,10 @@ MixerChannelItem* MixerPanelModel::buildInstrumentChannelItem(const TrackId trac
     .onResolve(this, [this, trackId](const RetVal<TrackName>& trackName) {
         if (trackName.ret) {
             if (MixerChannelItem* item = findChannelItem(trackId)) {
-                item->setTitle(QString::fromStdString(trackName.val));
+                QString title = QString::fromStdString(trackName.val);
+                // Replace line breaks with spaces to prevent vertical expansion in UI
+                title.replace('\n', ' ').replace('\r', ' ');
+                item->setTitle(title);
             }
         } else {
             LOGE() << "unable to get track name, error: " << trackName.ret.toString();
@@ -488,7 +491,10 @@ MixerChannelItem* MixerPanelModel::buildAuxChannelItem(aux_channel_idx_t index, 
     .onResolve(this, [this, trackId](const RetVal<TrackName>& trackName) {
         if (trackName.ret) {
             if (MixerChannelItem* item = findChannelItem(trackId)) {
-                item->setTitle(QString::fromStdString(trackName.val));
+                QString title = QString::fromStdString(trackName.val);
+                // Replace line breaks with spaces to prevent vertical expansion in UI
+                title.replace('\n', ' ').replace('\r', ' ');
+                item->setTitle(title);
             }
         } else {
             LOGE() << "unable to get track name, error: " << trackName.ret.toString();

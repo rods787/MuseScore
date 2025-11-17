@@ -50,7 +50,10 @@ void PartTreeItem::init(const notation::Part* masterPart)
     }
 
     setId(part->id());
-    setTitle(part->instrument()->nameAsPlainText());
+    QString title = part->instrument()->nameAsPlainText();
+    // Replace line breaks with spaces to prevent vertical expansion in UI
+    title.replace(u'\n', u' ').replace(u'\r', u' ');
+    setTitle(title);
     setIsVisible(visible);
     setSettingsAvailable(m_partExists);
     setSettingsEnabled(m_partExists);
@@ -72,7 +75,10 @@ void PartTreeItem::onScoreChanged(const mu::engraving::ScoreChanges&)
         return;
     }
 
-    setTitle(m_part->instrument()->nameAsPlainText());
+    QString title = m_part->instrument()->nameAsPlainText();
+    // Replace line breaks with spaces to prevent vertical expansion in UI
+    title.replace(u'\n', u' ').replace(u'\r', u' ');
+    setTitle(title);
 
     m_ignoreVisibilityChange = true;
     setIsVisible(m_partExists && m_part->show());
