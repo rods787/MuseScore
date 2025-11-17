@@ -553,8 +553,7 @@ bool TRead::readItemProperties(EngravingItem* item, XmlReader& e, ReadContext& c
     } else if (tag == "tag") {
         e.skipCurrentElement();
     } else if (TRead::readProperty(item, tag, e, ctx, Pid::PLACEMENT)) {
-    } else if (tag == "z") {
-        item->setZ(e.readInt());
+    } else if (TRead::readProperty(item, tag, e, ctx, Pid::Z)) {
     } else if (TRead::readProperty(item, tag, e, ctx, Pid::HAS_PARENTHESES)) {
     } else if (tag == "Parenthesis") {
         Parenthesis* p = Factory::createParenthesis(item);
