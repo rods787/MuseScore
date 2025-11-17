@@ -123,7 +123,7 @@ QString rtf2html(const QString& iString)
                case rtf_keyword::rkw_unicode:
                {
                    char buf[128];
-                   sprintf(buf,"&#%d;",kw.parameter());
+                   snprintf(buf, sizeof(buf), "&#%d;", kw.parameter());
                    par_html.write(buf);
                    break;
                }
