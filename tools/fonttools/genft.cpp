@@ -154,42 +154,6 @@ QMap<QString, QString> nmap {
     { "noteheads.s2cross",        "noteheadXBlack" },
 
     { "noteheads.s2xcircle",      "noteheadCircleX" },
-#if 0
-    {
-        "noteheads.s0do",           "notehead"
-    },
-    { "noteheads.d1do",           "notehead" },
-    { "noteheads.u1do",           "notehead" },
-    { "noteheads.d2do",           "notehead" },
-    { "noteheads.u2do",           "notehead" },
-
-    { "noteheads.s0re",           "notehead" },
-    { "noteheads.u1re",           "notehead" },
-    { "noteheads.d1re",           "notehead" },
-    { "noteheads.u2re",           "notehead" },
-    { "noteheads.d2re",           "notehead" },
-
-    { "noteheads.s0mi",           "notehead" },
-    { "noteheads.s1mi",           "notehead" },
-    { "noteheads.s2mi",           "notehead" },
-
-    { "noteheads.u0fa",           "notehead" },
-    { "noteheads.d0fa",           "notehead" },
-    { "noteheads.u1fa",           "notehead" },
-    { "noteheads.d1fa",           "notehead" },
-    { "noteheads.u2fa",           "notehead" },
-    { "noteheads.d2fa",           "notehead" },
-
-    { "noteheads.s0la",           "notehead" },
-    { "noteheads.s1la",           "notehead" },
-    { "noteheads.s2la",           "notehead" },
-
-    { "noteheads.s0ti",           "notehead" },
-    { "noteheads.u1ti",           "notehead" },
-    { "noteheads.d1ti",           "notehead" },
-    { "noteheads.u2ti",           "notehead" },
-    { "noteheads.d2ti",           "notehead" },
-#endif
 
     {
         "scripts.ufermata",         "fermataAbove"
@@ -320,27 +284,6 @@ QMap<QString, QString> nmap {
     { "flags.u7", "flag128thUp" },
 
     { "scripts.snappizzicato",          "pluckedSnapPizzicatoAbove" },
-#if 0
-    {
-        "noteheads.sM1double",            "noteheads.sM1double"
-    },
-    { "accidentals.flat.arrowup",       "accidentals.flat.arrowup" },
-    { "accidentals.flat.arrowdown",     "accidentals.flat.arrowdown" },
-    { "accidentals.flat.arrowboth",     "accidentals.flat.arrowboth" },
-    { "accidentals.natural.arrowup",    "accidentals.natural.arrowup" },
-    { "accidentals.natural.arrowdown",  "accidentals.natural.arrowdown" },
-    { "accidentals.natural.arrowboth",  "accidentals.natural.arrowboth" },
-    { "accidentals.sharp.arrowup",      "accidentals.sharp.arrowup" },
-    { "accidentals.sharp.arrowdown",    "accidentals.sharp.arrowdown" },
-    { "accidentals.sharp.arrowboth",    "accidentals.sharp.arrowboth" },
-    { "noteheads.uM2alt",               "noteheads.uM2alt" },
-    { "noteheads.dM2alt",               "noteheads.dM2alt" },
-    { "noteheads.sM1alt",               "noteheads.sM1alt" },
-    { "timesig.Cdot",                   "timesig.Cdot" },
-    { "timesig.O",                      "timesig.O" },
-    { "timesig.Ocut",                   "timesig.Ocut" },
-    { "timesig.Odot",                   "timesig.Odot" },
-#endif
 
 //    { "uniE1CB", "uniE1CB" },
 //    { "uniE1CC", "uniE1CC" },
@@ -379,93 +322,6 @@ struct Glyph {
 };
 
 QList<Glyph> glyphs;
-
-#if 0
-//---------------------------------------------------------
-//   getTable
-//---------------------------------------------------------
-
-static char* getTable(char* t, FT_Face face)
-{
-    FT_ULong tag = FT_MAKE_TAG(t[0], t[1], t[2], t[3]);
-    FT_ULong length = 0;
-    int error = FT_Load_Sfnt_Table(face, tag, 0, NULL, &length);
-    if (error) {
-        qDebug("genft: cannot load table LILC");
-        exit(-3);
-    }
-    FT_Byte* buffer = (FT_Byte*)malloc(length + 1);
-    error = FT_Load_Sfnt_Table(face, tag, 0, buffer, &length);
-    buffer[length] = 0;
-    if (error) {
-        qDebug("genft: cannot load font table LILC");
-        exit(4);
-    }
-    return (char*)buffer;
-}
-
-//---------------------------------------------------------
-//   parseLILC
-//    (rests.0 .
-//    ((bbox . (-0.000000 -3.125000 7.500000 0.000000))
-//    (subfont . "feta20")
-//    (subfont-index . 33)
-//    (attachment . (7.500000 . 0.000000))))
-//---------------------------------------------------------
-
-static void parseLILC(char* buffer)
-{
-    QString s(buffer);
-    QStringList sl = s.split("\n");
-    QRegExp ra("\\(attachment\\s\\.\\s\\(([0-9\\+\\-\\.]{1,})\\s\\.\\s([0-9\\+\\-\\.]{1,})\\)\\)\\)\\)");
-    QRegExp rb(
-        "\\(\\(bbox\\s\\.\\s\\(([0-9\\+\\-\\.]{1,})\\s([0-9\\+\\-\\.]{1,})\\s([0-9\\+\\-\\.]{1,})\\s([0-9\\+\\-\\.]{1,})\\)\\)");
-    int n = sl.size();
-    for (int i = 0; (i + 4) < n; i += 5) {
-        Glyph g;
-        QString s = sl[i];
-        int nn = s.size();
-        s = s.mid(1, nn - 3);
-        g.name = s;
-        int idx = 0;
-        if (namemap.contains(s)) {
-            idx = namemap[s];
-        } else {
-            qDebug("genft: <%s> not in map", qPrintable(s));
-        }
-        int code = 0;
-        if (codemap.contains(idx)) {
-            code = codemap[idx];
-        } else {
-            qDebug("codemap has no index %d", idx);
-        }
-        g.code = code;
-
-        s = sl[i + 4];
-        int val = ra.indexIn(s);
-        if (val == -1 || ra.captureCount() != 2) {
-            qDebug("bad reg expr a");
-            exit(-5);
-        }
-        g.attach.rx() = ra.cap(1).toDouble();
-        g.attach.ry() = -ra.cap(2).toDouble();
-
-        s = sl[i + 1];
-        val = rb.indexIn(s);
-        if (val == -1 || rb.captureCount() != 4) {
-            qDebug("bad reg expr b");
-            exit(-5);
-        }
-        double a = rb.cap(1).toDouble();
-        double b = rb.cap(2).toDouble();
-        double c = rb.cap(3).toDouble();
-        double d = rb.cap(4).toDouble();
-        g.bbox = QRectF(a, -d, c - a, d - b);
-        glyphs.append(g);
-    }
-}
-
-#endif
 
 //---------------------------------------------------------
 //   genJson
