@@ -208,7 +208,7 @@ QMap<QString, QString> nmap {
     { "scripts.ustaccatissimo",   "articStaccatissimoAbove" },
     { "scripts.dstaccatissimo",   "articStaccatissimoBelow" },
     { "scripts.tenuto",           "articTenuto" },
-    { "scripts.uportato",         "articTenuroSlurBelow" },       // spelling bug!
+    { "scripts.uportato",         "articTenutoSlurBelow" },
     { "scripts.dportato",         "articTenutoSlurAbove" },
     { "scripts.umarcato",         "articMarcatoAbove" },
     { "scripts.dmarcato",         "articMarcatoBelow" },
