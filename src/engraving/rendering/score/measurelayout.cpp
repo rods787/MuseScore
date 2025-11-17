@@ -1976,9 +1976,12 @@ void MeasureLayout::setCourtesyKeySig(Measure* m, const Fraction& refSigTick, co
             courtesyKeySig = toKeySig(keySigElem);
         }
 
+        // Check if the courtesy was manually hidden by the user
+        bool manuallyHidden = courtesyKeySig && !courtesyKeySig->visible();
+
         // this key sig shouldn't be shown, remove from segment
-        if (!show) {
-            if (courtesyKeySig) {
+        if (!show || manuallyHidden) {
+            if (courtesyKeySig && !manuallyHidden) {
                 courtesySigSeg->remove(courtesyKeySig);
             }
             continue;
