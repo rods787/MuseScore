@@ -57,7 +57,8 @@ void FretCanvas::draw(QPainter* painter)
     double yo = (height() - h) * .5;
 
     QFont font("FreeSans");
-    int size = lrint(18.0 * mag);
+    double fretNumMag = m_diagram->score()->style().styleD(mu::engraving::Sid::fretNumMag);
+    int size = lrint(18.0 * mag * fretNumMag);
     font.setPixelSize(size);
 
     painter->setRenderHint(QPainter::Antialiasing, true);
@@ -185,7 +186,7 @@ void FretCanvas::draw(QPainter* painter)
         paintDotSymbol(painter, symPen, x, y, dotd, dtype);
     }
 
-    if (fretOffset > 0) {  // TODO: get the value from Sid::fretNumMag
+    if (fretOffset > 0) {
         painter->setFont(font);
         painter->setPen(pen);
         // Todo: make dependent from Sid::fretNumPos
