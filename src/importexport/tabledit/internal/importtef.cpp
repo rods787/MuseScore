@@ -135,29 +135,10 @@ int TablEdit::stringNumberPreviousParts(part_idx_t partIdx) const
     return result;
 }
 
-// debug: use color cr to show voice
-
-#if 0
-static muse::draw::Color toColor(const voice_idx_t voice)
-{
-    // debug: color notes based on voice number
-    switch (voice) {
-    case 0: return muse::draw::Color::BLUE;
-    case 1: return muse::draw::Color::GREEN;
-    case 2: return muse::draw::Color::RED;
-    case 3: return { 150, 150, 0, 255 };
-    default: return muse::draw::Color::BLACK;
-    }
-}
-
-#else
 static muse::draw::Color toColor(const voice_idx_t)
 {
-    // no debug: color notes black
     return muse::draw::Color::BLACK;
 }
-
-#endif
 
 // create a VoiceAllocator for every instrument
 
