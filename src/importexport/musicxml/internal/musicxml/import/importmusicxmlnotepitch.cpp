@@ -100,20 +100,19 @@ void MusicXmlNotePitch::displayStepOctave(muse::XmlStreamReader& e)
             if (step.size() == 1 && pos >= 0 && pos < 7) {
                 m_displayStep = pos;
             } else {
-                //logError(String("invalid step '%1'").arg(strStep));
-                LOGD("invalid step '%s'", muPrintable(step));                // TODO
+                m_logger->logError(String(u"invalid display-step '%1'").arg(step), &e);
             }
         } else if (e.name() == "display-octave") {
             const String oct = e.readText();
             bool ok;
             m_displayOctave = oct.toInt(&ok);
             if (!ok || m_displayOctave < 0 || m_displayOctave > 9) {
-                //logError(String("invalid octave '%1'").arg(strOct));
-                LOGD("invalid octave '%s'", muPrintable(oct));               // TODO
+                m_logger->logError(String(u"invalid display-octave '%1'").arg(oct), &e);
                 m_displayOctave = -1;
             }
         } else {
-            e.skipCurrentElement();                         // TODO log
+            m_logger->logError(String(u"unknown element '%1' in display-step-octave").arg(e.name()), &e);
+            e.skipCurrentElement();
         }
     }
 }
