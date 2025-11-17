@@ -2629,7 +2629,10 @@ static void addGraceChordsAfter(Chord* c, GraceChordList& gcl, size_t& gac)
         if (gcl.size() > 0) {
             Chord* graceChord = muse::takeFirst(gcl);
             graceChord->toGraceAfter();
-            c->add(graceChord);              // TODO check if same voice ?
+            if (graceChord->track() != c->track()) {
+                LOGD("addGraceChordsAfter: grace chord track %d != parent chord track %d", graceChord->track(), c->track());
+            }
+            c->add(graceChord);
             coerceGraceCue(c, graceChord);
             LOGD("addGraceChordsAfter chord %p grace after chord %p", c, graceChord);
         }
@@ -2657,7 +2660,10 @@ static void addGraceChordsBefore(Chord* c, GraceChordList& gcl)
                 gc->removeFermata(toFermata(e));
             }
         }
-        c->add(gc); // TODO check if same voice ?
+        if (gc->track() != c->track()) {
+            LOGD("addGraceChordsBefore: grace chord track %d != parent chord track %d", gc->track(), c->track());
+        }
+        c->add(gc);
         coerceGraceCue(c, gc);
     }
     gcl.clear();
