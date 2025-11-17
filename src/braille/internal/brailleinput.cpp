@@ -81,21 +81,18 @@ std::vector<DurationType> getNoteDurations(const braille_code* code)
 {
     for (int i=0; i < 7; i++) {
         if (code->code == Braille_wholeNotes[i]->code) {
-            //return {DurationType::V_WHOLE, DurationType::V_16TH, DurationType::V_256TH};
             return { DurationType::V_WHOLE, DurationType::V_16TH };
         }
     }
 
     for (int i=0; i < 7; i++) {
         if (code->code == Braille_halfNotes[i]->code) {
-            //return {DurationType::V_HALF, DurationType::V_32ND, DurationType::V_512TH};
             return { DurationType::V_HALF, DurationType::V_32ND };
         }
     }
 
     for (int i=0; i < 7; i++) {
         if (code->code == Braille_quarterNotes[i]->code) {
-            //return {DurationType::V_QUARTER, DurationType::V_64TH, DurationType::V_1024TH};
             return { DurationType::V_QUARTER, DurationType::V_64TH };
         }
     }
