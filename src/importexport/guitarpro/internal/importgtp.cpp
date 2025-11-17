@@ -1013,7 +1013,6 @@ bool GuitarPro1::read(IODevice* io)
     int temp = readInt();
     /*uint8_t num =*/ readUInt8();        // Shuffle rhythm feel
 
-    // int octave = 0;
     key    = 0;
     if (version > 102) {
         key = readInt();        // key
@@ -1107,7 +1106,6 @@ bool GuitarPro1::read(IODevice* io)
             Fraction fraction  = measure->tick();
             int beats = readInt();
             for (int beat = 0; beat < beats; ++beat) {
-                //                        int pause = 0;
                 uint8_t beatBits = readUInt8();
                 bool dotted = beatBits & BEAT_DOTTED;
                 if (beatBits & BEAT_PAUSE) {
@@ -1382,7 +1380,6 @@ bool GuitarPro2::read(IODevice* io)
 
     int temp = readInt();
 
-    // int octave = 0;
     /*int key =*/ readInt();      // key
 
     for (int i = 0; i < GP_MAX_TRACK_NUMBER * 2; ++i) {
@@ -1609,7 +1606,6 @@ bool GuitarPro2::read(IODevice* io)
             Fraction fraction = measure->tick();
             int beats = readInt();
             for (int beat = 0; beat < beats; ++beat) {
-                //                        int pause = 0;
                 uint8_t beatBits = readUInt8();
                 bool dotted = beatBits & BEAT_DOTTED;
                 if (beatBits & BEAT_PAUSE) {
@@ -2605,7 +2601,6 @@ bool GuitarPro3::read(IODevice* io)
         auto measure1 = segment->measure();
         while ((segment = segment->next1(SegmentType::ChordRest))
                || ((measure1 = measure1->nextMeasure()) && (segment = measure1->first()))) {
-            // bool br = false;
             auto crest = segment->cr(n->track());
             if (!crest) {
                 continue;
@@ -2623,7 +2618,6 @@ bool GuitarPro3::read(IODevice* io)
             if (cr) {
                 for (auto nt : cr->notes()) {
                     if (nt->string() == n->string()) {
-                        // auto mg = nt->magS();
                         Glissando* s = new Glissando(n);
                         s->setAnchor(Spanner::Anchor::NOTE);
                         s->setStartElement(n);
