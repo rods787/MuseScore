@@ -197,7 +197,9 @@ std::vector<TextBase*> MaskLayout::collectAllSystemText(const System* system)
         }
         const Measure* measure = toMeasure(mb);
         for (staff_idx_t i = 0; i < measure->mstaves().size(); ++i) {
-            if (measure->showMeasureNumberOnStaff(i)) {
+            const SysStaff* staff = system ? system->staff(i) : nullptr;
+            const bool staffVisible = staff && staff->show();
+            if (staffVisible && measure->showMeasureNumberOnStaff(i)) {
                 if (MeasureNumber* measureNumber = measure->measureNumber(i)) {
                     allText.push_back(measureNumber);
                 }

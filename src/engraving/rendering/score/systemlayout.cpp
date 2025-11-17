@@ -1327,14 +1327,14 @@ void SystemLayout::collectElementsToLayout(Measure* measure, ElementsToLayout& e
 
     System* system = elements.system;
     for (size_t staffIdx = 0; staffIdx < ctx.dom().nstaves(); ++staffIdx) {
+        if (!system->staff(staffIdx)->show()) {
+            continue;
+        }
+
         if (measure->showMeasureNumberOnStaff(staffIdx)) {
             if (MeasureNumber* mno = measure->measureNumber(staffIdx)) {
                 elements.measureNumbers.push_back(mno);
             }
-        }
-
-        if (!system->staff(staffIdx)->show()) {
-            continue;
         }
 
         MMRestRange* mmrr = measure->mmRangeText(staffIdx);
