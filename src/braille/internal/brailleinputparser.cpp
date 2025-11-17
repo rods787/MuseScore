@@ -259,9 +259,6 @@ bool BieSequencePattern::recognize(std::string braille)
             }
         }
     }
-    //for(std::map<std::string, braille_code *>::iterator it = _res.begin(); it != _res.end(); ++it) {
-    //    LOGD() << "Key: " << it->first << " value: " << it->second->tag;
-    //}
     return mandatory_matches == _mandatories && cursor >= braille.length();
 }
 
